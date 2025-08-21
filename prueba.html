@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interfaz tipo Figma</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #0d0d0d;
+            color: #ffffff;
+        }
+
+        /* Barra superior */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background-color: #2c2c2c;
+            border-bottom: 1px solid #404040;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #9d5bff 0%, #5e77ff 100%);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        button {
+            background-color: #444444;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #555555;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: #ff5e5e;
+        }
+
+        /* Área principal */
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Panel izquierdo */
+        .left-panel {
+            width: 240px;
+            background-color: #1f1f1f;
+            border-right: 1px solid #404040;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .panel-section h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 12px;
+        }
+
+        .tools {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tool {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .tool:hover {
+            background-color: #2c2c2c;
+        }
+
+        .tool.active {
+            background-color: #333333;
+        }
+
+        .tool-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #444;
+            border-radius: 3px;
+        }
+
+        /* Lienzo */
+        .canvas-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            background-color: #141414;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .canvas {
+            width: 800px;
+            height: 600px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .artboard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .element {
+            position: absolute;
+            border: 1px dashed #5e77ff;
+            background-color: rgba(94, 119, 255, 0.1);
+            cursor: move;
+        }
+
+        .element-1 {
+            width: 200px;
+            height: 100px;
+            top: 50px;
+            left: 100px;
+            border-radius: 8px;
+        }
+
+        .element-2 {
+            width: 150px;
+            height: 150px;
+            top: 200px;
+            left: 350px;
+            border-radius: 75px;
+        }
+
+        .element-3 {
+            width: 250px;
+            height: 60px;
+            top: 400px;
+            left: 200px;
+        }
+
+        /* Panel derecho */
+        .right-panel {
+            width: 280px;
+            background-color: #1f1f1f;
+            border-left: 1px solid #404040;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .property-group {
+            margin-bottom: 16px;
+        }
+
+        .property-group h4 {
+            font-size: 13px;
+            margin-bottom: 12px;
+            color: #ddd;
+        }
+
+        .property {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .property label {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .property input {
+            width: 80px;
+            background-color: #333;
+            border: 1px solid #444;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        /* Barra inferior */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 16px;
+            background-color: #2c2c2c;
+            border-top: 1px solid #404040;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .zoom-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .zoom-btn {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #444;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra superior -->
+    <div class="top-bar">
+        <div class="logo">
+            <div class="logo-icon">F</div>
+            <span>Figma Style</span>
+        </div>
+        <div class="file-actions">
+            <button>Archivo</button>
+            <button>Editar</button>
+            <button>Ver</button>
+            <button>Ayuda</button>
+        </div>
+        <div class="user-section">
+            <button>Compartir</button>
+            <div class="avatar"></div>
+        </div>
+    </div>
+
+    <!-- Área principal -->
+    <div class="main-container">
+        <!-- Panel izquierdo -->
+        <div class="left-panel">
+            <div class="panel-section">
+                <h3>Herramientas</h3>
+                <div class="tools">
+                    <div class="tool active">
+                        <div class="tool-icon">↖</div>
+                        <span>Selección</span>
+                    </div>
+                    <div class="tool">
+                        <div class="tool-icon">□</div>
+                        <span>Marco</span>
+                    </div>
+                    <div class="tool">
+                        <div class="tool-icon">T</div>
+                        <span>Texto</span>
+                    </div>
+                    <div class="tool">
+                        <div class="tool-icon">◇</div>
+                        <span>Rectángulo</span>
+                    </div>
+                    <div class="tool">
+                        <div class="tool-icon">○</div>
+                        <span>Elipse</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel-section">
+                <h3>Capas</h3>
+                <div class="tools">
+                    <div class="tool">
+                        <span>Rectángulo 1</span>
+                    </div>
+                    <div class="tool">
+                        <span>Elipse 1</span>
+                    </div>
+                    <div class="tool">
+                        <span>Botón</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lienzo -->
+        <div class="canvas-container">
+            <div class="canvas">
+                <div class="artboard">
+                    <div class="element element-1"></div>
+                    <div class="element element-2"></div>
+                    <div class="element element-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel derecho -->
+        <div class="right-panel">
+            <div class="panel-section">
+                <h3>Diseño</h3>
+                <div class="property-group">
+                    <h4>Transformación</h4>
+                    <div class="property">
+                        <label>X</label>
+                        <input type="text" value="100">
+                    </div>
+                    <div class="property">
+                        <label>Y</label>
+                        <input type="text" value="50">
+                    </div>
+                    <div class="property">
+                        <label>Ancho</label>
+                        <input type="text" value="200">
+                    </div>
+                    <div class="property">
+                        <label>Alto</label>
+                        <input type="text" value="100">
+                    </div>
+                </div>
+                
+                <div class="property-group">
+                    <h4>Apariencia</h4>
+                    <div class="property">
+                        <label>Fondo</label>
+                        <input type="color" value="#5e77ff">
+                    </div>
+                    <div class="property">
+                        <label>Opacidad</label>
+                        <input type="text" value="100%">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra inferior -->
+    <div class="status-bar">
+        <div>100%</div>
+        <div class="zoom-controls">
+            <div class="zoom-btn">-</div>
+            <div class="zoom-btn">+</div>
+        </div>
+        <div>800x600</div>
+    </div>
+
+    <script>
+        // Funcionalidad básica de selección de herramientas
+        const tools = document.querySelectorAll('.tool');
+        tools.forEach(tool => {
+            tool.addEventListener('click', () => {
+                tools.forEach(t => t.classList.remove('active'));
+                tool.classList.add('active');
+            });
+        });
+
+        // Funcionalidad básica de arrastrar elementos
+        const elements = document.querySelectorAll('.element');
+        let selectedElement = null;
+        let offsetX, offsetY;
+
+        elements.forEach(element => {
+            element.addEventListener('mousedown', (e) => {
+                selectedElement = element;
+                offsetX = e.clientX - selectedElement.getBoundingClientRect().left;
+                offsetY = e.clientY - selectedElement.getBoundingClientRect().top;
+                elements.forEach(el => el.style.border = '1px dashed #5e77ff');
+                selectedElement.style.border = '2px solid #5e77ff';
+            });
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (selectedElement) {
+                const x = e.clientX - offsetX;
+                const y = e.clientY - offsetY;
+                
+                // Ajustar para la posición relativa al canvas
+                const canvasRect = document.querySelector('.canvas').getBoundingClientRect();
+                const relativeX = x - canvasRect.left;
+                const relativeY = y - canvasRect.top;
+                
+                // Limitar el movimiento dentro del canvas
+                if (relativeX >= 0 && relativeX <= canvasRect.width - selectedElement.offsetWidth &&
+                    relativeY >= 0 && relativeY <= canvasRect.height - selectedElement.offsetHeight) {
+                    selectedElement.style.left = relativeX + 'px';
+                    selectedElement.style.top = relativeY + 'px';
+                }
+            }
+        });
+
+        document.addEventListener('mouseup', () => {
+            selectedElement = null;
+        });
+
+        // Funcionalidad de zoom
+        const zoomInBtn = document.querySelectorAll('.zoom-btn')[1];
+        const zoomOutBtn = document.querySelectorAll('.zoom-btn')[0];
+        const zoomLevel = document.querySelector('.status-bar div:first-child');
+        const canvasContainer = document.querySelector('.canvas-container');
+        let currentZoom = 100;
+
+        zoomInBtn.addEventListener('click', () => {
+            if (currentZoom < 200) {
+                currentZoom += 10;
+                updateZoom();
+            }
+        });
+
+        zoomOutBtn.addEventListener('click', () => {
+            if (currentZoom > 50) {
+                currentZoom -= 10;
+                updateZoom();
+            }
+        });
+
+        function updateZoom() {
+            canvasContainer.style.transform = `scale(${currentZoom / 100})`;
+            zoomLevel.textContent = `${currentZoom}%`;
+        }
+    </script>
+</body>
+</html>
